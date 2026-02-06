@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+  
+<script>
+(function () {
+
+    function removeSwiperScript() {
+        const script = document.querySelector('script[data-swiper-loaded="1"]');
+        if (script) script.remove();
+    }
+
+    window.addEventListener('beforeunload', removeSwiperScript);
+
+    window.addEventListener('pagehide', removeSwiperScript);
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) removeSwiperScript();
+    });
+
+
+    function init() {
+        setTimeout(() => {
+            const el1 = document.querySelector('.myAiSwipe_one');
+            if (el1 && el1.swiper) el1.swiper.destroy(true, true);
+
+            if (el1) {
+                new Swiper('.myAiSwipe_one', {
+                    slidesPerView: 1.2,
+                    spaceBetween: 16,
+                    centeredSlides: true,
+                    grabCursor: true,
+                    keyboard: { enabled: true },
+                    pagination: { el: '.swiper-pagination', clickable: true },
+                    navigation: {
+                        nextEl: ".swiper-button-next",
+                        prevEl: ".swiper-button-prev"
+                    },
+                    autoplay: { delay: 3000, disableOnInteraction: false },
+                });
+            }
+
+            const el2 = document.querySelector('.swiper_two');
+            if (el2 && el2.swiper) el2.swiper.destroy(true, true);
+
+            if (el2) {
+                new Swiper('.swiper_two', {
+                    slidesPerView: 1,
+                    spaceBetween: 16,
+                    centeredSlides: true,
+                    grabCursor: true,
+                    keyboard: { enabled: true },
+                    pagination: { el: '.swiper-pagination', clickable: true },
+                    navigation: {
+                        nextEl: ".swiper-button-next",
+                        prevEl: ".swiper-button-prev"
+                    },
+                    autoplay: { delay: 3000, disableOnInteraction: false },
+                });
+            }
+
+        }, 250);
+    }
+
+    function loadSwiper(cb) {
+        const exists = document.querySelector('script[data-swiper-loaded="1"]');
+        if (exists) {
+            cb();
+            return;
+        }
+
+        const s = document.createElement('script');
+        s.src = "https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js";
+        s.async = false;
+        s.setAttribute('data-swiper-loaded', '1');
+        s.onload = cb;
+        document.body.appendChild(s);
+    }
+
+    loadSwiper(init);
+
+})();
+</script>
+
+
+<style>
+        .product__description.base-padding {
+            padding: 0;
+            border-radius: 0px;
+        }
+
+        .apple img {
+            margin: 0;
+        }
+
+        .apple .description {
+            padding: 0;
+            margin: 0;
+            color: #86868b;
+            font-family: 'WixMadeforDisplay', sans-serif;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 130%;
+        }
+
+        .apple .title {
+            color: #ffffff;
+            font-family: 'WixMadeforDisplay', sans-serif;
+            font-size: 20px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: 130%;
+            margin: 0;
+            margin-bottom: 14px;
+        }
+
+        .apple .big_title {
+            color: #ffffff;
+
+            font-family: 'WixMadeforDisplay', sans-serif;
+            font-size: 32px;
+            font-style: normal;
+            font-weight: 600;
+            line-height: 130%;
+            margin: 0;
+            margin-bottom: 12px;
+        }
+
+        .apple ul {
+            list-style: disc;
+            margin: 0;
+        }
+
+        .apple ul li {
+            line-height: normal;
+            color: #000;
+            font-family: 'WixMadeforDisplay', sans-serif;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 130%;
+        }
+
+        .apple {
+            overflow: hidden;
+            width: 100%;
+        }
+
+        body {
+            padding: 0;
+            margin: 0;
+        }
+
+        .apple ul {
+            padding: 0;
+            padding-left: 20px;
+        }
+
+        .apple ul li {
+            padding: 0;
+        }
+
+        .apple div {
+            padding: 0;
+        }
+
+        div.apple {
+            padding: 0;
+        }
+
+        .apple br {
+            display: block;
+        }
+
+        .product__body .el-tabs__header {
+            z-index: 6;
+        }
+
+        .apple {
+            /* max-width: 852px; */
+            margin: 0 auto;
+            background: #000;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        .apple img {
+            width: 100%;
+            display: block;
+        }
+
+        @media screen and (width >=1024px) {
+
+            .apple .title {
+                font-size: 26px;
+            }
+
+            .apple .description {
+                font-size: 18px;
+            }
+        }
+
+
+        @media screen and (width >=666px) {
+            body {
+                padding: 0 24px;
+            }
+
+        }
+
+        .apple .apple_icon_block {
+            padding: 32px 16px 0;
+        }
+
+        @media screen and (width >=666px) {
+            .apple .apple_icon_block {
+                padding: 40px 0px 0;
+            }
+        }
+
+        @media screen and (width >=1024px) {
+            .apple .apple_icon_block {
+                padding: 60px 0px 0;
+            }
+        }
+
+
+        /* highlights */
+        .apple .highlights {
+            padding-bottom: 20px;
+        }
+
+        .apple .highlights .big_title {
+            padding: 20px 16px;
+            margin: 0;
+        }
+
+        .apple .highlights .swiper-pagination {
+            width: 40%;
+            padding: 5px;
+            bottom: 0;
+            border-radius: 20px;
+            left: 50%;
+            background: #262629;
+            transform: translate(-50%, 0);
+        }
+
+        .apple .highlights:nth-child(5) .swiper-pagination {
+            width: 25%;
+        }
+
+        .apple .highlights .swiper-pagination-bullet-active {
+            background: #ccccce;
+            width: 32px;
+            border-radius: 10px;
+            height: 8px;
+        }
+
+        .apple .swiper-pagination-bullet {
+            background: #ccccce;
+            opacity: 1;
+        }
+
+        .apple .highlights:nth-child(5) .swiper-pagination {
+            width: 50%;
+        }
+
+        .apple .highlights:nth-child(5) .swipert_text .description {
+            padding: 10px;
+            color: #ccccce;
+            background: #262629;
+            width: 100px;
+            margin: 10px auto 0;
+            border-radius: 30px;
+            text-align: center;
+        }
+
+        .apple .highlights:nth-child(5) .highlights_text {
+            text-align: center;
+            padding: 24px 16px;
+        }
+
+
+        .apple .swiper {
+            padding: 0;
+            padding: 0px 0px 20px;
+            width: 100%;
+        }
+
+        .apple .myAiSwipe_one img {
+            border-radius: 18px;
+        }
+
+        .apple .myAiSwipe_one .swiper-slide {
+            position: relative;
+        }
+
+        .apple .myAiSwipe_one .swiper-slide:nth-child(1) .description {
+            text-align: center;
+            position: absolute;
+            top: 5px;
+            width: 90%;
+            left: 50%;
+            transform: translate(-50%, 0);
+        }
+
+        .apple .myAiSwipe_one .swiper-slide:nth-child(2) .description {
+            text-align: center;
+            position: absolute;
+            top: 30px;
+            width: 60%;
+            left: 50%;
+            transform: translate(-50%, 0);
+        }
+
+        .apple .myAiSwipe_one .swiper-slide:nth-child(3) .description {
+            color: #000;
+            text-align: center;
+            position: absolute;
+            top: 16px;
+            width: 90%;
+            left: 50%;
+            transform: translate(-50%, 0);
+        }
+
+        .apple .myAiSwipe_one .swiper-slide:nth-child(4) .description {
+            color: #fff text-align: center;
+            position: absolute;
+            top: 16px;
+            width: 90%;
+            left: 50%;
+            transform: translate(-50%, 0);
+        }
+
+        .apple .myAiSwipe_one .swiper-slide:nth-child(5) .description {
+            text-align: center;
+            position: absolute;
+            top: 40px;
+            width: 50%;
+            left: 50%;
+            transform: translate(-50%, 0);
+        }
+
+        .apple .myAiSwipe_one .swiper-slide:nth-child(6) .description {
+            text-align: center;
+            position: absolute;
+            top: 30px;
+            width: 90%;
+            left: 50%;
+            transform: translate(-50%, 0);
+        }
+
+        .apple .swiper-wrapper {
+            border-radius: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: row;
+            transition: 750ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+        }
+
+        .apple .swiper-slide-next,
+        .apple .swiper-slide-prev {
+            opacity: 0.4;
+            transition: 750ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+        }
+
+        .apple .first-slide-image,
+        .apple .second-slide-image,
+        .apple .third-slide-image,
+        .apple .fourth-slide-image {
+            border-radius: 18px;
+        }
+
+        .apple .swiper-button-prev,
+        .apple .swiper-button-next {
+            display: none;
+        }
+
+
+        .apple .highlights .swipert_text {
+            padding: 2px;
+        }
+
+        .apple .highlights .swipert_text .big_title {
+            padding: 0;
+            margin-bottom: 14px;
+        }
+
+
+        .apple .swiper-wrapper {
+            margin-bottom: 20px;
+        }
+
+        .apple .highlights:nth-child(10) {
+            margin: 0 20px;
+        }
+
+
+        @media screen and (width >=666px) {
+            .apple .swiper {
+                grid-row-start: 2;
+                grid-column-start: 1;
+            }
+
+            .apple .swiper_block_one {
+                margin: 0 20px;
+                padding-bottom: 40px;
+            }
+
+            .apple .swiper-button-prev,
+            .apple .swiper-button-next {
+                text-align: center;
+                display: flex;
+                position: absolute;
+                margin: 0px;
+                width: 40px;
+                height: 20px;
+                cursor: pointer;
+            }
+
+            .apple .swiper-button-prev::after,
+            .apple .swiper-button-next::after {
+                display: none;
+            }
+
+            .apple .swiper-button-next,
+            .apple .swiper-button-prev {
+                top: 45%;
+            }
+
+            .apple .swiper-wrapper {
+                margin-bottom: 30px;
+            }
+
+            .apple .highlights {
+                margin: 0 10px;
+            }
+
+            .apple .highlights .big_title {
+                padding: 30px 60px 16px;
+                margin: 0;
+            }
+
+            .swiper-pagination-bullet-active {
+                background: #313131
+            }
+
+            .apple .highlights .swiper-pagination {
+                width: 20%;
+                padding: 10px;
+            }
+
+            .apple .highlights:nth-child(5) .swiper-pagination {
+                width: 15%;
+            }
+
+            .apple .highlights .swipert_text {
+                padding: 16px 0px;
+            }
+
+            .apple .myAiSwipe_one .swiper-slide:nth-child(2) .description {
+                top: auto;
+                bottom: 20%;
+            }
+
+            .apple .myAiSwipe_one .swiper-slide:nth-child(3) .description {
+                width: 50%;
+                left: 27%;
+                top: 30px;
+            }
+
+            .apple .myAiSwipe_one .swiper-slide:nth-child(5) .description {
+                top: 15px;
+            }
+
+            .apple .myAiSwipe_one .swiper-slide:nth-child(6) .description {
+                width: 50%;
+                left: 27%;
+                top: 30%;
+                text-align: left;
+            }
+
+            .apple .myAiSwipe_one .swiper-slide:nth-child(6) span {
+                background-image: linear-gradient(108deg, #0894FF, #C959DD 34%, #FF2E54 68%, #FF9004);
+                background-clip: text;
+                -webkit-text-fill-color: rgba(0, 0, 0, 0);
+
+            }
+
+            .apple .highlights:nth-child(5) .swiper-pagination {
+                width: 30%;
+            }
+
+            .apple .highlights:nth-child(5) .highlights_text {
+                padding: 24px;
+            }
+
+            .apple .highlights:nth-child(5) {
+                margin: 0 32px;
+            }
+
+            .apple .highlights:nth-child(10) {
+                margin: 0 40px;
+            }
+
+        }
+
+
+
+        @media screen and (width >=1024px) {
+            .apple .swiper-wrapper {
+                margin-bottom: 30px;
+            }
+
+            /* .apple .highlights{
+        margin: 0 80px;
+      } */
+            .apple .highlights .big_title {
+                padding: 32px 80px 20px;
+                margin: 0;
+            }
+
+            .apple .highlights .swiper-pagination {
+                width: 20%;
+            }
+
+            .apple .highlights:nth-child(5) .swiper-pagination {
+                width: 10%;
+            }
+
+            .apple .highlights .swipert_text {
+                padding: 20px 0px 10px;
+            }
+
+            .apple .myAiSwipe_one .swiper-slide:nth-child(1) .description {
+                width: 95%;
+            }
+
+            .apple .myAiSwipe_one .swiper-slide:nth-child(2) .description {
+                bottom: 10%;
+            }
+
+            .apple .myAiSwipe_one .swiper-slide:nth-child(5) .description {
+                width: 55%;
+            }
+
+            .apple .swiper-button-next,
+            .apple .swiper-rtl .swiper-button-prev {
+                right: 10%;
+            }
+
+            .apple .swiper-button-prev,
+            .apple .swiper-rtl .swiper-button-next {
+                left: 10%;
+
+            }
+
+
+            .apple .highlights:nth-child(5) .swiper-pagination {
+                width: 30%;
+            }
+
+            .apple .highlights:nth-child(5) .swipert_text .description {
+                padding: 15px;
+                width: 120px;
+                margin: 15px auto 0;
+                border-radius: 30px;
+            }
+
+            .apple .highlights:nth-child(5) .highlights_text {
+                text-align: center;
+                padding: 32px;
+            }
+
+            .apple .highlights:nth-child(5) {
+                margin: 0 40px;
+            }
+
+            .apple .highlights:nth-child(10) {
+                margin: 0 40px;
+            }
+
+            .apple .highlights:nth-child(5) .swiper-button-next,
+            .apple .highlights:nth-child(5) .swiper-rtl .swiper-button-prev {
+                right: 10px;
+            }
+
+            .apple .highlights:nth-child(5) .swiper-button-prev,
+            .apple .highlights:nth-child(5) .swiper-rtl .swiper-button-next {
+                left: 10px;
+            }
+
+            .apple .swiper-button-prev,
+            .apple .swiper-button-next {
+                width: 45px;
+            }
+
+            .apple .highlights:nth-child(5) .swiper-button-next,
+            .apple .highlights:nth-child(5) .swiper-button-prev {
+                top: 40%;
+            }
+        }
+
+        /* faq ==================================================== */
+        .apple .epilator-faq {
+            padding: 24px 16px;
+        }
+
+        .apple .epilator-faq__title {
+            text-align: center;
+        }
+
+        .apple .epilator-faq__content {
+            border-bottom: 2px solid #757575;
+            padding: 12px 0;
+        }
+
+        .apple .epilator-faq__question {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .apple .epilator-faq__question-text {
+            width: calc(100% - 38px);
+            font-weight: 500;
+            font-size: 16px;
+            line-height: 130%;
+        }
+
+        .apple .epilator-faq__arrow {
+            position: absolute;
+            width: 26px;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            margin: auto;
+            transition: all 0.3s ease 0s;
+        }
+
+        .apple .epilator-faq__arrow_active {
+            transform: rotate(90deg);
+        }
+
+        .apple .epilator-faq__answer {
+            display: none;
+            font-weight: 300;
+            font-size: 14px;
+            line-height: 130%;
+            color: #000000CC;
+            padding-top: 12px;
+        }
+
+        .apple .epilator-faq__answer_active {
+            display: block;
+        }
+
+        @media (width >=666px) {
+            .apple .epilator-faq {
+                padding: 24px 40px;
+            }
+
+            .apple .epilator-faq__title {
+                font-size: 26px;
+            }
+
+            .apple .epilator-faq__question-text {
+                font-size: 16px;
+            }
+
+            .apple .epilator-faq__content {
+                padding: 15px 0;
+            }
+
+            .apple .epilator-faq__answer {
+                font-size: 14px;
+                padding-bottom: 12px;
+            }
+        }
+
+        @media (width >=1024px) {
+            .apple .epilator-faq {
+                padding: 32px 80px;
+            }
+
+            .apple .epilator-faq__title {
+                font-size: 30px;
+            }
+
+            .apple .epilator-faq__question-text {
+                font-size: 18px;
+            }
+
+            .apple .epilator-faq__content {
+                padding: 20px 0;
+            }
+
+            .apple .epilator-faq__answer {
+                font-size: 16px;
+                line-height: 150%;
+                padding-bottom: 16px;
+            }
+        }
+
+        @media (width >=1366px) {
+            .apple .epilator-faq {
+                padding: 32px 100px;
+            }
+
+            .apple .epilator-faq__title {
+                font-size: 40px;
+                margin-bottom: 30px;
+            }
+
+            .apple .epilator-faq__content {
+                padding: 24px 0;
+            }
+
+            .apple .epilator-faq__question-text {
+                font-size: 24px;
+            }
+
+            .apple .epilator-faq__answer {
+                font-size: 18px;
+                line-height: 150%;
+                padding-bottom: 18px;
+            }
+        }
+
+
+
+
+
+
+
+
+
+
+        .apple .center {
+            text-align: center;
+            padding: 24px 16px;
+            display: grid;
+        }
+
+        .apple .center:nth-child(4) {
+            padding: 0;
+        }
+
+        .apple .center:nth-child(4) .img_block {
+            padding-right: 80px;
+        }
+
+        .apple .center:nth-child(4) .center_img_block .img_text {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            padding: 24px 32px;
+            gap: 20px;
+        }
+
+        .apple .center:nth-child(4) .center_img_block .description {
+            color: #86868b;
+            text-align: left;
+            line-height: 150%;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .apple .center:nth-child(4) .center_img_block span {
+            font-size: 32px;
+            color: #ff791b;
+            font-weight: 600;
+        }
+
+        .apple .center .center_imgs {
+            padding: 0 16px;
+        }
+
+        .apple .center:nth-child(6) {
+            display: grid;
+            gap: 16px;
+        }
+
+        .apple .center:nth-child(6) .big_title {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .apple .center:nth-child(8) {
+            padding: 24px 0;
+            position: relative;
+        }
+
+        .apple .center:nth-child(8) .center_block {
+            padding: 0 16px;
+        }
+
+        @media (width >=666px) {
+            .apple .center {
+                padding: 24px;
+            }
+
+            .apple .center .center_block {
+                padding: 0 32px;
+            }
+
+            .apple .center:nth-child(4) {
+                gap: 30px;
+                padding: 0px 0px 32px;
+            }
+
+            .apple .center:nth-child(4) .center_img_block {
+                display: grid;
+                grid-template-columns: 2fr 1fr;
+                gap: 20px;
+                align-items: center;
+            }
+
+            .apple .center:nth-child(4) .center_img_block .img_text {
+                grid-template-columns: none;
+                grid-column: 2;
+                grid-row: 1;
+                padding: 0;
+            }
+
+            .apple .center .center_imgs {
+                padding: 0 130px;
+            }
+
+            .apple .center:nth-child(4) .img_block {
+                padding-right: 0px;
+            }
+
+            .apple .center:nth-child(6) .big_title {
+                font-size: 34px;
+                margin-bottom: 20px;
+            }
+
+            .apple .center:nth-child(6) {
+                display: grid;
+                gap: 24px;
+            }
+
+            .apple .center:nth-child(8) .center_block {
+                padding: 0 24px;
+            }
+
+        }
+
+        @media (width >=1024px) {
+            .apple .center {
+                padding: 32px;
+            }
+
+            .apple .center .center_block {
+                padding: 0 40px;
+            }
+
+            .apple .center:nth-child(4) {
+                gap: 40px;
+                padding: 0px 0px 40px;
+            }
+
+            .apple .center:nth-child(4) .center_img_block {
+                gap: 40px;
+            }
+
+            .apple .center:nth-child(4) .center_img_block .img_text {
+                gap: 40px;
+            }
+
+            .apple .center:nth-child(4) .center_img_block .description {
+                font-size: 26px;
+            }
+
+            .apple .center:nth-child(4) .center_img_block span {
+                font-size: 42px;
+            }
+
+            .apple .center:nth-child(6) {
+                padding: 32px 24px;
+            }
+
+            .apple .center .center_imgs {
+                padding: 0 150px;
+            }
+
+            .apple .center:nth-child(6) {
+                display: grid;
+                gap: 32px;
+            }
+
+            .apple .center:nth-child(6) .big_title {
+                font-size: 32px;
+                margin-bottom: 20px;
+            }
+
+            .apple .center:nth-child(8) .center_block {
+                padding: 0 32px;
+            }
+        }
+
+
+        .apple .left,
+        .apple .rigth {
+            padding: 24px 16px;
+            display: grid;
+            gap: 16px;
+            background: #1d1d1f;
+            margin: 16px;
+            border-radius: 16px;
+        }
+
+        .apple .left img,
+        .apple .rigth img {
+            border-radius: 16px;
+        }
+
+        .apple .left .description,
+        .apple .rigth .description {
+            color: #ffffff;
+        }
+
+        .apple .left .left_text,
+        .apple .rigth .rigth_text {
+            padding: 0 16px;
+
+        }
+
+        @media screen and (width >=666px) {
+
+            .apple .block {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .apple .block:nth-child(13) .rigth:nth-child(5) {
+                grid-column: 1/3;
+                margin: 0 30px;
+                width: 515px;
+            }
+
+            .apple .left,
+            .apple .rigth {
+                padding: 24px 24px;
+                gap: 20px;
+            }
+
+            .apple .left .left_text,
+            .apple .rigth .rigth_text {
+                padding: 0;
+            }
+
+            .apple .rigth .rigth_text {
+                grid-column: 1;
+                grid-row: 1;
+            }
+
+        }
+
+        @media screen and (width >=1024px) {
+
+            .apple .left,
+            .apple .rigth {
+                padding: 24px 40px;
+                gap: 60px;
+            }
+        }
+
+        @media screen and (width >=1366px) {
+
+            .apple .left,
+            .apple .rigth {
+                padding: 32px 60px;
+                gap: 150px;
+            }
+        }
+    </style>
+<div class="apple">
+<div class="apple_icon_block"><picture> <source media="(min-width:666px)" srcset="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/hero__bdntboqignj6_large.webp?_t=1758826239"> <img src="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/hero__bdntboqignj6_small_2x.webp?_t=1758826238" alt=""> </picture></div>
+<section class="highlights">
+<h3 class="big_title">Найважливіше</h3>
+<div class="swiper myAiSwipe_one">
+<div class="swiper-wrapper">
+<div class="swiper-slide">
+<div class="swiper-content">
+<div class="first-slide-image"><picture> <source media="(min-width:666px)" srcset="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/highlights_design_endframe__flnga0hibmeu_large.webp?_t=1758829534"> <img src="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/highlights_design_endframe__flnga0hibmeu_small.webp?_t=1758830107" alt=""> </picture>
+<div class="swipert_text">
+<p class="description">Конструкція з алюмінієвого моноблоку, виготовленого методом гарячої штамповки, забезпечує виняткову професійну продуктивність.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="swiper-slide">
+<div class="swiper-content">
+<div class="second-slide-image"><picture> <source media="(min-width:666px)" srcset="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/highlights_chip_endframe__eisesoyz6gia_large_2x.webp?_t=1758829534"> <img src="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/highlights_chip_endframe__eisesoyz6gia_small.webp?_t=1758830107" alt=""> </picture>
+<div class="swipert_text">
+<p class="description">A19 Pro, з охолодженням парою для блискавичної роботи. Революційна автономність.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="swiper-slide">
+<div class="swiper-content">
+<div class="second-slide-image"><picture> <source media="(min-width:666px)" srcset="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/highlights_zoom_endframe__qilnpakynoyu_large.webp?_t=1758829534"> <img src="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/highlights_zoom_endframe__qilnpakynoyu_small.webp?_t=1758830379" alt=""> </picture> <img alt="">
+<div class="swipert_text">
+<p class="description">Найкраща професійна система камер. 48 Мп Fusion ззаду. І найпотужніший зум, який коли-небудь був у iPhone.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="swiper-slide">
+<div class="swiper-content">
+<div class="second-slide-image"><picture> <source media="(min-width:666px)" srcset="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/highlights_camera_endframe__3x75ynb4b6ai_large.webp?_t=1758829534"> <img src="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/highlights_camera_endframe__3x75ynb4b6ai_small.webp?_t=1758830106" alt=""> </picture>
+<div class="swipert_text">
+<p class="description">Нова фронтальна камера Center Stage. Гнучкі способи кадрування знімків. Розумніші групові селфі. І багато іншого</p>
+</div>
+</div>
+</div>
+</div>
+<div class="swiper-slide">
+<div class="swiper-content">
+<div class="second-slide-image"><picture> <source media="(min-width:666px)" srcset="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/highlights_ios__empnwsdz698i_large_2x.webp?_t=1758829533"> <img src="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/highlights_ios__empnwsdz698i_small.webp?_t=1758830106" alt=""> </picture>
+<div class="swipert_text">
+<p class="description">iOS 26. Новий вигляд. Ще більше магії.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="swiper-slide">
+<div class="swiper-content">
+<div class="second-slide-image"><picture> <source media="(min-width:666px)" srcset="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/highlights_apple_intelligence__bs20h6298f36_large.webp?_t=1758829534"> <img src="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/highlights_apple_intelligence__bs20h6298f36_small.webp?_t=1758830106" alt=""> </picture>
+<div class="swipert_text">
+<p class="description"><span>Apple Intelligence.</span> <br>Зручні функції — від створення зображень до перекладу в режимі реального часу</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="swiper-button-next"><img alt="" src="https://i.citrus.world/uploads/content/product-photos/kirsh/747184/swiper/FrameNextsvg.svg?_t=1729227027"></div>
+<div class="swiper-button-prev"><img alt="" src="https://i.citrus.world/uploads/content/product-photos/kirsh/747184/swiper/FramePrev.svg?_t=1729227027"></div>
+<div class="swiper-pagination"></div>
+</div>
+</section>
+<section class="center">
+<div class="center_block">
+<h3 class="big_title">Цілісний корпус. <br>Сильний аргумент на свою користь.</h3>
+<p class="description">Представляємо iPhone 17 Pro та iPhone 17 Pro Max, розроблені з нуля, щоб стати найпотужнішими моделями iPhone, які коли-небудь випускалися. В основі нового дизайну лежить корпус з алюмінієвого моноблоку, виготовлений методом гарячого кування, що забезпечує максимальну продуктивність, ємність акумулятора та довговічність.</p>
+</div>
+<img src="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/design_endframe__ckynsj4a5lua_large_2x.webp?_t=1758868094" alt=""></section>
+<!--  -->
+<section class="center">
+<div class="center_block">
+<h3 class="big_title">Значне наближення.</h3>
+</div>
+<div class="center_img_block">
+<div class="img_text">
+<p class="description">До <br><span>8x</span> <br>оптичний зум</p>
+<p class="description">Усі<br><span>48 МП</span> <br>задні камери</p>
+</div>
+<div class="img_block"><picture> <source media="(min-width:666px)" srcset="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/camera_hero_endframe__eap4grnpqa2q_large.webp?_t=1758869025"> <img src="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/12331.webp?_t=1758869968" alt=""> </picture></div>
+</div>
+</section>
+<!--  -->
+<section class="highlights">
+<div class="highlights_text">
+<p class="description">У системі камер iPhone 17 Pro ви знайдете інновації, які не знають меж. Телеоб'єктив оснащений нашою тетрапризмою нового покоління та сенсором, який на 56% більший за попередній. З фокусною відстанню, еквівалентною 200 мм, 8-кратний оптичний зум робить цей телеоб'єктив найдовшим серед усіх iPhone — загальний діапазон оптичного зуму становить 16x. Тож ви можете відкрити для себе ще ширший спектр творчих можливостей і додати своїм композиціям більшої глибини.</p>
+</div>
+<div class="swiper swiper_two">
+<div class="swiper-wrapper">
+<div class="swiper-slide">
+<div class="swiper-content">
+<div class="first-slide-image"><picture> <source media="(min-width:666px)" srcset="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/opt.200mm__c8kya18imsqe_large.webp?_t=1758872256"> <img src="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/opt.200mm__c8kya18imsqe_small_2x.webp?_t=1758872239" alt=""> </picture>
+<div class="swipert_text">
+<p class="description">200мм</p>
+</div>
+</div>
+</div>
+</div>
+<div class="swiper-slide">
+<div class="swiper-content">
+<div class="second-slide-image"><picture> <source media="(min-width:666px)" srcset="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/opt.100mm__cykxcenbhvue_large.webp?_t=1758872256"> <img src="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/opt.100mm__cykxcenbhvue_small_2x.webp?_t=1758872240" alt=""> </picture>
+<div class="swipert_text">
+<p class="description">100мм</p>
+</div>
+</div>
+</div>
+</div>
+<div class="swiper-slide">
+<div class="swiper-content">
+<div class="second-slide-image"><picture> <source media="(min-width:666px)" srcset="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/opt.48mm__bmrwps1q6w76_large.webp?_t=1758872256"> <img src="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/opt.48mm__bmrwps1q6w76_small_2x.webp?_t=1758872240" alt=""> </picture> <img alt="">
+<div class="swipert_text">
+<p class="description">48мм</p>
+</div>
+</div>
+</div>
+</div>
+<div class="swiper-slide">
+<div class="swiper-content">
+<div class="second-slide-image"><picture> <source media="(min-width:666px)" srcset="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/opt.35mm__k375wbkrjp2e_large.webp?_t=1758872256"> <img src="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/opt.35mm__k375wbkrjp2e_small_2x.webp?_t=1758872240" alt=""> </picture>
+<div class="swipert_text">
+<p class="description">35мм</p>
+</div>
+</div>
+</div>
+</div>
+<div class="swiper-slide">
+<div class="swiper-content">
+<div class="second-slide-image"><picture> <source media="(min-width:666px)" srcset="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/opt.28mm__fylmxo06jq6i_large.webp?_t=1758872256"> <img src="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/opt.28mm__fylmxo06jq6i_small_2x.webp?_t=1758872241" alt=""> </picture>
+<div class="swipert_text">
+<p class="description">28мм</p>
+</div>
+</div>
+</div>
+</div>
+<div class="swiper-slide">
+<div class="swiper-content">
+<div class="second-slide-image"><picture> <source media="(min-width:666px)" srcset="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/opt.24mm__e54cxtdkdrwy_large.webp?_t=1758872256"> <img src="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/opt.24mm__e54cxtdkdrwy_small_2x.webp?_t=1758872241" alt=""> </picture>
+<div class="swipert_text">
+<p class="description">24мм</p>
+</div>
+</div>
+</div>
+</div>
+<div class="swiper-slide">
+<div class="swiper-content">
+<div class="second-slide-image"><picture> <source media="(min-width:666px)" srcset="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/opt.13mm__dzafu9h1kaye_large.webp?_t=1758872255"> <img src="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/opt.13mm__dzafu9h1kaye_small_2x.webp?_t=1758872240" alt=""> </picture>
+<div class="swipert_text">
+<p class="description">13мм</p>
+</div>
+</div>
+</div>
+</div>
+<div class="swiper-slide">
+<div class="swiper-content">
+<div class="second-slide-image"><picture> <source media="(min-width:666px)" srcset="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/opt.macro__bb7oud7ri2o2_large.webp?_t=1758872255"> <img src="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/opt.macro__bb7oud7ri2o2_small_2x.webp?_t=1758872241" alt=""> </picture>
+<div class="swipert_text">
+<p class="description">Macro</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="swiper-button-next"><img alt="" src="https://i.citrus.world/uploads/content/product-photos/kirsh/747184/swiper/FrameNextsvg.svg?_t=1729227027"></div>
+<div class="swiper-button-prev"><img alt="" src="https://i.citrus.world/uploads/content/product-photos/kirsh/747184/swiper/FramePrev.svg?_t=1729227027"></div>
+<div class="swiper-pagination"></div>
+</div>
+</section>
+<!--  -->
+<section class="center">
+<div class="center_block">
+<h3 class="big_title">Ще трохи професіональніше — і вже потрібен був би агент.</h3>
+<p class="description">Від домашніх відео до голлівудських проєктів — iPhone 17 Pro впорається з будь-яким завданням. Завдяки ще більшій кількості професійних функцій для зйомки відео — як-от покращена стабілізація, характеристики рівня кіноіндустрії та сумісність із професійними робочими процесами — iPhone 17 Pro надає потужні інструменти для кіновиробництва саме тоді й там, де вони потрібні.</p>
+</div>
+<div class="center_imgs"><img src="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/Frame%2042.webp?_t=1758881016" alt=""></div>
+</section>
+<!--  -->
+<section class="center">
+<div class="center_block">
+<h3 class="big_title">Нові виміри потужності.</h3>
+<p class="description">Чи працюєте ви з вимогливою графікою, чи з масивними медіафайлами — iPhone 17 Pro забезпечує неймовірну швидкодію завдяки передовій системі охолодження. Розроблена Apple парова камера з лазерним зварюванням у поєднанні з моноблоковою алюмінієвою конструкцією ефективно відводить тепло від чипа A19 Pro, забезпечуючи ще вищу стабільну продуктивність. Це прорив у сфері терморегуляції, який став ключем до створення найпотужнішого iPhone в історії.</p>
+</div>
+<picture> <source media="(min-width:666px)" srcset="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/opt.performance__f3753fjhjoii_xlarge.webp?_t=1758881869"> <img src="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/opt.performance__f3753fjhjoii_small.webp?_t=1758881869" alt=""> </picture></section>
+<!--  -->
+<section class="center">
+<div class="center_block">
+<h3 class="big_title">Рекордна автономність батареї</h3>
+<p class="description">Нове внутрішнє компонування забезпечує додатковий простір для акумулятора, завдяки чому iPhone 17 Pro Max отримав найкращу автономність серед усіх iPhone¹¹ — до 4 годин більше від одного заряду порівняно з iPhone 15 Pro Max. Від тривалого відтворення відео до роботи після робочого дня — він завжди готовий працювати понаднормово</p>
+</div>
+<picture> <source media="(min-width:666px)" srcset="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/battery__fc7m9oxxh7yy_xlarge.webp?_t=1758882134"> <img src="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/battery__fc7m9oxxh7yy_small.webp?_t=1758882134" alt=""> </picture></section>
+<!--  -->
+<section class="center">
+<div class="center_block">
+<h3 class="big_title">Все, що потрібно. <br>Все в iPhone.</h3>
+</div>
+<img src="https://i.citrus.world/uploads/content/product-photos/kirsh/ya.ua/17promax/1231231.webp?_t=1758882885" alt="">
+<div class="center_block">
+<p class="description">Нове внутрішнє компонування забезпечує додатковий простір для акумулятора, завдяки чому iPhone 17 Pro Max отримав найкращу автономність серед усіх iPhone¹¹ — до 4 годин більше від одного заряду порівняно з iPhone 15 Pro Max. Від тривалого відтворення відео до роботи після робочого дня — він завжди готовий працювати понаднормово</p>
+</div>
+</section>
+<!--  --></div>
+
+
+//with swiper css
+<script>
+(function () {
+
+    function removeSwiperScript() {
+        const script = document.querySelector('script[data-swiper-loaded="1"]');
+        if (script) script.remove();
+    }
+
+    window.addEventListener('beforeunload', removeSwiperScript);
+    window.addEventListener('pagehide', removeSwiperScript);
+
+
+     document.addEventListener('visibilitychange', () => {
+         if (document.hidden) removeSwiperScript();
+     });
+
+
+    function loadSwiperCSS() {
+        const exists = document.querySelector('link[data-swiper-css="1"]');
+        if (exists) return;
+
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = "https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css";
+        link.setAttribute("data-swiper-css", "1");
+
+        document.head.appendChild(link);
+    }
+
+
+    function init() {
+        setTimeout(() => {
+            const el1 = document.querySelector('.myAiSwipe_one');
+            if (el1?.swiper) el1.swiper.destroy(true, true);
+
+            if (el1) {
+                new Swiper('.myAiSwipe_one', {
+                    slidesPerView: 1.2,
+                    spaceBetween: 16,
+                    centeredSlides: true,
+                    grabCursor: true,
+                    keyboard: { enabled: true },
+                    pagination: { el: '.swiper-pagination', clickable: true },
+                    navigation: {
+                        nextEl: ".swiper-button-next",
+                        prevEl: ".swiper-button-prev"
+                    },
+                    autoplay: { delay: 3000, disableOnInteraction: false },
+                });
+            }
+
+            const el2 = document.querySelector('.swiper_two');
+            if (el2?.swiper) el2.swiper.destroy(true, true);
+
+            if (el2) {
+                new Swiper('.swiper_two', {
+                    slidesPerView: 1,
+                    spaceBetween: 16,
+                    centeredSlides: true,
+                    grabCursor: true,
+                    keyboard: { enabled: true },
+                    pagination: { el: '.swiper-pagination', clickable: true },
+                    navigation: {
+                        nextEl: ".swiper-button-next",
+                        prevEl: ".swiper-button-prev"
+                    },
+                    autoplay: { delay: 3000, disableOnInteraction: false },
+                });
+            }
+
+        }, 250);
+    }
+
+
+    function loadSwiper(cb) {
+        const exists = document.querySelector('script[data-swiper-loaded="1"]');
+        if (exists) {
+            cb();
+            return;
+        }
+
+        loadSwiperCSS();
+
+        const s = document.createElement('script');
+        s.src = "https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js";
+        s.async = false;
+        s.setAttribute('data-swiper-loaded', '1');
+        s.onload = cb;
+        document.body.appendChild(s);
+    }
+
+    loadSwiper(init);
+
+})();
+</script>
+
+
+
+  
+</body>
+
+</html>
